@@ -1,0 +1,39 @@
+# Copyright 2025 Abion AB
+# SPDX-License-Identifier: Apache-2.0
+
+name: CI
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: '0'
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: 1.25
+
+      - name: Install tools
+        run: make tools
+
+      - name: Run CI pipeline
+        run: |
+          make ci
+          # Fail if Makefile tasks modified any files
+          git diff --quiet || {
+            echo "CI failed: Detected modified files after running make ci"
+            echo "Please run 'make ci' locally and commit changes."
+            git --no-pager diff
+            exit 1
+          }
