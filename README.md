@@ -1,2 +1,8 @@
 # abion-go
-Abion go api client
+A Golang client for the Abion API. 
+
+## Usage ##
+
+```go
+import "github.com/abiondevelopment/abion-go"
+```
