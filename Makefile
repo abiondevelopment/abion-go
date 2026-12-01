@@ -1,8 +1,9 @@
-
 GOFILES := $(shell find . -name '*.go')
 COVERFILE    := coverage.out
+ADDLICENSE_VERSION ?= v1.2.0
+GOLANGCI_LINT_VERSION ?= v2.15.0
 
-.PHONY: all ci tidy fmt vet lint test cover license clean tools
+.PHONY: all ci tidy fmt vet lint test cover license clean
 
 all: tidy fmt vet lint test cover license
 
@@ -19,7 +20,7 @@ vet:
 	go vet ./...
 
 lint:
-	golangci-lint run --timeout=5m
+	go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_LINT_VERSION) run --timeout=5m
 
 test:
 	go test -race -count=1 ./...
@@ -29,11 +30,7 @@ cover:
 	go tool cover -func=$(COVERFILE) | tail -n1
 
 license:
-	addlicense -c "Abion AB" -l apache -s=only .
+	go run github.com/google/addlicense@$(ADDLICENSE_VERSION) -c "Abion AB" -l apache -s=only .
 
 clean:
 	rm -f $(COVERFILE)
-
-tools:
-	go install github.com/google/addlicense@latest
-	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.5.0
