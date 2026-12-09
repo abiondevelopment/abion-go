@@ -1,5 +1,10 @@
 // Copyright 2025 Abion AB
-// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2017 Ludovic Fernandez
+// SPDX-License-Identifier: Apache-2.0 AND MIT
+//
+// Derived from lego (https://github.com/go-acme/lego), MIT License:
+// https://github.com/go-acme/lego/tree/main/providers/dns/abion/internal
+// See the NOTICE file for the full MIT License text.
 
 // Package abion provides a client for interacting with the Abion Core API.
 // It includes types for zones, records, redirects, and a client to query and update DNS data.
